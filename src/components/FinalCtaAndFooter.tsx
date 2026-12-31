@@ -1,11 +1,8 @@
 import { ShoppingBag } from 'lucide-react';
-import { PRODUCT_OFFERS, ProductOffer } from '../config/offers';
+import { PRODUCT_OFFERS } from '../config/offers';
+import { CheckoutButton } from './CheckoutButton';
 
-interface FinalCtaAndFooterProps {
-  onSelectOffer: (offer: ProductOffer) => void;
-}
-
-export function FinalCtaAndFooter({ onSelectOffer }: FinalCtaAndFooterProps) {
+export function FinalCtaAndFooter() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0B4F9C] via-[#0284C7] to-[#7E22CE] py-16 text-white sm:py-20 lg:py-24">
@@ -32,11 +29,11 @@ export function FinalCtaAndFooter({ onSelectOffer }: FinalCtaAndFooterProps) {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {PRODUCT_OFFERS.map((offer) => (
-              <button
+              <CheckoutButton
                 key={offer.id}
-                type="button"
-                onClick={() => onSelectOffer(offer)}
-                className="flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-2xl bg-white px-4 py-4 text-[#12326B] shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#FEFCE8]"
+                offer={offer}
+                noticeClassName="mt-2 text-center text-xs font-semibold text-amber-200"
+                className="flex min-h-16 w-full cursor-pointer flex-col items-center justify-center rounded-2xl bg-white px-4 py-4 text-[#12326B] shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#FEFCE8]"
               >
                 <span className="font-display flex items-center gap-1.5 text-sm font-bold sm:text-base">
                   <ShoppingBag className="h-4 w-4 shrink-0" style={{ color: offer.accentHex }} />
@@ -48,7 +45,7 @@ export function FinalCtaAndFooter({ onSelectOffer }: FinalCtaAndFooterProps) {
                 >
                   {offer.priceFormatted}
                 </span>
-              </button>
+              </CheckoutButton>
             ))}
           </div>
         </div>

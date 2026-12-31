@@ -1,11 +1,8 @@
 import { ShoppingBag } from 'lucide-react';
-import { PRODUCT_OFFERS, ProductOffer } from '../config/offers';
+import { PRODUCT_OFFERS } from '../config/offers';
+import { CheckoutButton } from './CheckoutButton';
 
-interface OfferSummarySectionProps {
-  onSelectOffer: (offer: ProductOffer) => void;
-}
-
-export function OfferSummarySection({ onSelectOffer }: OfferSummarySectionProps) {
+export function OfferSummarySection() {
   return (
     <section className="border-y border-sky-100 bg-gradient-to-b from-[#E0F2FE]/60 to-[#F6FAFF] py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -41,14 +38,15 @@ export function OfferSummarySection({ onSelectOffer }: OfferSummarySectionProps)
                 {offer.isPhysical ? 'Frete calculado por endereço' : 'Entrega digital online'}
               </p>
 
-              <button
-                type="button"
-                onClick={() => onSelectOffer(offer)}
-                className={`font-display mt-5 flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold tracking-wide text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 ${offer.buttonBg} ${offer.buttonHoverBg}`}
-              >
-                <ShoppingBag className="h-4 w-4 shrink-0" />
-                <span>{offer.ctaLabel}</span>
-              </button>
+              <div className="mt-5 w-full">
+                <CheckoutButton
+                  offer={offer}
+                  className={`font-display flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-sm leading-snug font-bold tracking-wide text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 ${offer.buttonBg} ${offer.buttonHoverBg}`}
+                >
+                  <ShoppingBag className="h-4 w-4 shrink-0" />
+                  <span>{offer.ctaLabel}</span>
+                </CheckoutButton>
+              </div>
             </div>
           ))}
         </div>

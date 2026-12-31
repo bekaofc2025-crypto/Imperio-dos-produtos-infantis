@@ -1,12 +1,9 @@
 import { Check, Info, ShoppingBag } from 'lucide-react';
-import { PRODUCT_OFFERS, ProductOffer } from '../config/offers';
+import { PRODUCT_OFFERS } from '../config/offers';
+import { CheckoutButton } from './CheckoutButton';
 import { OfferMockup } from './OfferMockup';
 
-interface PricingSectionProps {
-  onSelectOffer: (offer: ProductOffer) => void;
-}
-
-export function PricingSection({ onSelectOffer }: PricingSectionProps) {
+export function PricingSection() {
   return (
     <section id="versoes" className="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -102,15 +99,16 @@ export function PricingSection({ onSelectOffer }: PricingSectionProps) {
                   </div>
                 </div>
 
-                {/* CTA Button */}
-                <button
-                  type="button"
-                  onClick={() => onSelectOffer(offer)}
-                  className={`font-display mt-6 flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-bold tracking-wide text-white shadow-md transition-all duration-150 hover:-translate-y-0.5 sm:text-base ${offer.buttonBg} ${offer.buttonHoverBg}`}
-                >
-                  <ShoppingBag className="h-4 w-4 shrink-0" />
-                  <span>{offer.ctaLabel}</span>
-                </button>
+                {/* Direct Checkout Button */}
+                <div className="mt-6">
+                  <CheckoutButton
+                    offer={offer}
+                    className={`font-display flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-center text-sm leading-snug font-bold tracking-wide text-white shadow-md transition-all duration-150 hover:-translate-y-0.5 sm:text-base ${offer.buttonBg} ${offer.buttonHoverBg}`}
+                  >
+                    <ShoppingBag className="h-4 w-4 shrink-0" />
+                    <span>{offer.ctaLabel}</span>
+                  </CheckoutButton>
+                </div>
               </article>
             );
           })}
