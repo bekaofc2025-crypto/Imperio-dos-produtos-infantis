@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --color-pg-sky: #0ea5e9;
+  --color-pg-blue: #0284c7;
+  --color-pg-navy: #12326b;
+  --color-pg-yellow: #facc15;
+  --color-pg-amber: #f59e0b;
+  --color-pg-green: #16a34a;
+  --color-pg-pink: #db2777;
+  --color-pg-purple: #7e22ce;
+  --color-pg-canvas: #f6faff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    outline-color: #0284c7;
+  }
+
+  :focus-visible {
+    outline: 3px solid #0ea5e9;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft playful background dot texture matching kids activity paper */
+.bg-paper-dots {
+  background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Realistic glossy lamination sheen for Apostila Premium cover mockup */
+.laminated-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 28%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.16) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Subtle spiral ring element for Apostila Premium mockup */
+.spiral-ring {
+  background: linear-gradient(
+    180deg,
+    #475569 0%,
+    #f1f5f9 32%,
+    #94a3b8 68%,
+    #1e293b 100%
+  );
+  box-shadow: 0 2px 3px rgba(15, 23, 42, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pequenos Gênios — 100 Atividades para Aprender e Brincar",
+  "description": "Página oficial de vendas do Pequenos Gênios: 100 atividades educativas para crianças de 3 a 7 anos em PDF Digital, Kit Impresso no Envelope e Apostila Premium com capa plastificada e espiral.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
