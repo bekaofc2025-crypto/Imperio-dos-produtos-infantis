@@ -6,6 +6,7 @@ import {
   ActivityPageSample,
 } from '../data/catalog';
 import { ActivityCarousel } from './ActivityCarousel';
+import { trackViewContent } from '../utils/metaPixel';
 
 interface LightboxState {
   title: string;
@@ -93,9 +94,13 @@ export function MaterialShowcase() {
             <ActivityCarousel
               key={group.id}
               group={group}
-              onOpenSample={(items, index, title) =>
-                setLightbox({ items, index, title })
-              }
+              onOpenSample={(items, index, title) => {
+                const sample = items[index];
+                if (sample) {
+                  trackViewContent(`${title} — Pág. ${sample.pageNumber}`, sample.id);
+                }
+                setLightbox({ items, index, title });
+              }}
             />
           ))}
         </div>

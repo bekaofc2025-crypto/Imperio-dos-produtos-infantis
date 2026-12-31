@@ -12,6 +12,7 @@ import { OfferSummarySection } from './components/OfferSummarySection';
 import { PricingSection } from './components/PricingSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ProductOffer } from './config/offers';
+import { trackInitiateCheckout } from './utils/metaPixel';
 
 export default function App() {
   const [selectedOffer, setSelectedOffer] = useState<ProductOffer | null>(null);
@@ -24,6 +25,7 @@ export default function App() {
   };
 
   const handleSelectOffer = (offer: ProductOffer) => {
+    trackInitiateCheckout(offer);
     if (offer.checkoutUrl) {
       const anchor = document.createElement('a');
       anchor.href = offer.checkoutUrl;
